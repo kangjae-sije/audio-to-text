@@ -15,6 +15,8 @@ class FindJobsTest(unittest.TestCase):
             (src / "sub" / "b.MP4").write_bytes(b"xxx")
             (src / "notes.txt").write_bytes(b"xxxx")  # 오디오 아님
             (src / "._a.mp3").write_bytes(b"xxxxx")  # macOS 메타데이터 파일
+            (src / ".Trashes").mkdir()
+            (src / ".Trashes" / "c.mp3").write_bytes(b"xxxxxx")  # 숨김 폴더 안의 파일
 
             jobs = find_jobs(src, out)
 

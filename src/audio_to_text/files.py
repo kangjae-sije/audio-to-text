@@ -15,7 +15,9 @@ def find_jobs(input_dir: Path, output_dir: Path) -> list[Job]:
     """input_dir 하위(재귀)의 오디오 파일 목록. 긴 파일이 먼저 시작되도록 큰 파일부터 정렬한다."""
     audios = [
         p for p in input_dir.rglob("*")
-        if p.is_file() and p.suffix.lower() in AUDIO_EXTENSIONS and not p.name.startswith(".")
+        if p.is_file() and p.suffix.lower() in AUDIO_EXTENSIONS
+        # ._a.mp3(macOS 메타데이터)나 .Trashes/ 같은 숨김 경로는 오디오가 아니다.
+        and not any(part.startswith(".") for part in p.relative_to(input_dir).parts)
     ]
     audios.sort(key=lambda p: p.stat().st_size, reverse=True)
     # 원래 확장자를 남겨(a.mp3 -> a.mp3.txt) a.mp3와 a.wav의 결과가 서로 덮어쓰지 않게 한다.

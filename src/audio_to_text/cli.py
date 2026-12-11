@@ -5,6 +5,8 @@ import shutil
 import sys
 from pathlib import Path
 
+from mlx_whisper.tokenizer import LANGUAGES, TO_LANGUAGE_CODE
+
 from .files import find_jobs
 from .runner import run
 from .transcriber import DEFAULT_MODEL, prepare_model
@@ -19,12 +21,17 @@ def main() -> None:
     parser.add_argument("-i", "--input", type=Path, default=Path(".audios"), help="audio directory (default: .audios)")
     parser.add_argument("-o", "--output", type=Path, default=Path("transcripts"), help="transcript directory (default: transcripts)")
     parser.add_argument("-m", "--model", default=DEFAULT_MODEL, help=f"HF repo or local path of an MLX Whisper model (default: {DEFAULT_MODEL})")
-    parser.add_argument("-l", "--language", default=None, help="language code such as ko or en (default: auto-detect per file)")
+    # 자동 감지는 음악으로 시작하는 강의를 영어로 오감지해 쓰레기 결과를 냈다. 그래서 기본값은 ko.
+    parser.add_argument("-l", "--language", default="ko", help="language code such as ko or en, or 'auto' to detect per file (default: ko)")
     parser.add_argument("-w", "--workers", type=int, default=DEFAULT_WORKERS, help=f"parallel worker processes, each loads its own model (default: {DEFAULT_WORKERS})")
     args = parser.parse_args()
 
     if not args.input.is_dir():
         parser.error(f"input directory not found: {args.input}")
+    language = None if args.language.lower() == "auto" else args.language.lower()
+    # 잘못된 코드(-l kr 등)는 파일마다 디코딩까지 한 뒤에야 실패하므로 시작 전에 거른다.
+    if language and language not in LANGUAGES and language not in TO_LANGUAGE_CODE:
+        parser.error(f"unsupported language: {args.language} (e.g. ko, en, ja, or auto)")
     if args.workers < 1:
         parser.error("--workers must be at least 1")
     if shutil.which("ffmpeg") is None:
@@ -39,6 +46,6 @@ def main() -> None:
     model_path = prepare_model(args.model)
     workers = min(args.workers, len(todo))
     print(f"model: {args.model} | workers: {workers} | output: {args.output}", flush=True)
-    failed = run(todo, model_path, args.language, workers)
+    failed = run(todo, model_path, language, workers)
     print(f"done: {len(todo) - failed} ok, {failed} failed")
     sys.exit(1 if failed else 0)

@@ -2,6 +2,7 @@
 
 from pathlib import Path
 
+import mlx_whisper
 from huggingface_hub import snapshot_download
 
 DEFAULT_MODEL = "mlx-community/whisper-large-v3-turbo"
@@ -14,8 +15,7 @@ def prepare_model(repo: str) -> str:
 
 def transcribe_file(src: Path, dst: Path, model_path: str, language: str | None) -> str:
     """src를 전사해 dst에 쓴다(세그먼트당 한 줄). 감지되었거나 지정된 언어 코드를 반환한다."""
-    import mlx_whisper  # 메인 프로세스가 Metal을 건드리지 않도록 워커 안에서 import한다
-
+    print(f"start {src.name}", flush=True)  # 긴 파일 진행 상황과, 워커가 죽었을 때 원인 파일을 알 수 있게 한다
     # mlx_whisper가 프로세스별로 모델을 캐시하므로 워커마다 모델은 한 번만 로드된다.
     result = mlx_whisper.transcribe(
         str(src),

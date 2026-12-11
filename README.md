@@ -13,14 +13,17 @@ uv sync
 ## 실행
 
 ```sh
-uv run audio-to-text -l ko          # .audios/ -> transcripts/
-uv run audio-to-text -h             # 옵션 보기
+uv run audio-to-text                    # .audios/ -> transcripts/ (한국어)
+caffeinate -i uv run audio-to-text      # 몇 시간 걸리는 전체 실행 중 Mac이 잠들지 않게
+uv run audio-to-text -l en              # 다른 언어. -l auto는 파일마다 자동 감지
+uv run audio-to-text -h                 # 옵션 보기
 ```
 
 - 결과: `transcripts/<원래 경로>/<파일명>.<확장자>.txt` (세그먼트당 한 줄)
 - 이미 결과가 있는 파일은 건너뜁니다. 다시 전사하려면 해당 `.txt`를 지우고 실행하세요.
 - 한 파일이 실패해도 나머지는 계속 진행하고, 실패가 있으면 종료 코드 1을 반환합니다.
-- `-l`을 생략하면 파일마다 앞 30초로 언어를 자동 감지합니다. 음악으로 시작하는 파일은 오감지될 수 있으니 언어를 아는 경우 지정하세요.
+- 기본 언어는 `ko`입니다. `-l auto`는 파일 앞 30초로 감지하는데, 음악으로 시작하는 강의가 영어로 오감지돼 결과가 망가진 적이 있습니다.
+- Ctrl+C: 즉시 멈춥니다. 처리 중이던 파일은 다음 실행 때 다시 전사됩니다.
 
 ## 병렬 처리(`-w`)
 
