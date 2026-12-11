@@ -1,0 +1,19 @@
+[project]
+name = "audio-to-text"
+version = "0.1.0"
+description = "Parallel local audio transcription on Apple Silicon GPU (mlx-whisper)"
+readme = "README.md"
+authors = [
+    { name = "Kangjae Choi", email = "kangjae@sije.io" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "mlx-whisper>=0.4.3",
+]
+
+[project.scripts]
+audio-to-text = "audio_to_text.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.12.8,<0.13.0"]
+build-backend = "uv_build"

@@ -1,6 +1,10 @@
 # oh-my-claudecode
 .omc
 
-# inputs
+# inputs / outputs
 .audios
+transcripts
 
+# python
+.venv
+__pycache__
