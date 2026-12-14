@@ -1,9 +1,12 @@
 # Audio to Text
 
-`.audios/` 하위의 오디오·영상 파일(mp3, mp4, wav, m4a, flac …)을 Apple Silicon GPU에서
+`audios/` 하위의 오디오·영상 파일(mp3, mp4, wav, m4a, flac …)을 Apple Silicon GPU에서
 [mlx-whisper](https://github.com/ml-explore/mlx-examples/tree/main/whisper)(`whisper-large-v3-turbo`)로 로컬 전사합니다.
 
 ## 준비
+
+전사할 파일을 `audios/`에 넣습니다(하위 폴더 가능). 폴더는 `.gitkeep`으로 저장소에 포함돼 있고,
+안에 넣은 음원은 `.gitignore`로 제외돼 커밋되지 않습니다. 다른 폴더를 쓰려면 `-i <경로>`를 주세요.
 
 ```sh
 brew install ffmpeg   # 오디오 디코딩에 필요
@@ -13,7 +16,7 @@ uv sync
 ## 실행
 
 ```sh
-uv run audio-to-text                    # .audios/ -> transcripts/ (한국어)
+uv run audio-to-text                    # audios/ -> transcripts/ (한국어)
 caffeinate -i uv run audio-to-text      # 몇 시간 걸리는 전체 실행 중 Mac이 잠들지 않게
 uv run audio-to-text -l en              # 다른 언어. -l auto는 파일마다 자동 감지
 uv run audio-to-text -h                 # 옵션 보기

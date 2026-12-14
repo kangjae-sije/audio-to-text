@@ -18,7 +18,7 @@ DEFAULT_WORKERS = 1
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Transcribe every audio file in a directory on the local GPU.")
-    parser.add_argument("-i", "--input", type=Path, default=Path(".audios"), help="audio directory (default: .audios)")
+    parser.add_argument("-i", "--input", type=Path, default=Path("audios"), help="audio directory (default: audios)")
     parser.add_argument("-o", "--output", type=Path, default=Path("transcripts"), help="transcript directory (default: transcripts)")
     parser.add_argument("-m", "--model", default=DEFAULT_MODEL, help=f"HF repo or local path of an MLX Whisper model (default: {DEFAULT_MODEL})")
     # 자동 감지는 음악으로 시작하는 강의를 영어로 오감지해 쓰레기 결과를 냈다. 그래서 기본값은 ko.

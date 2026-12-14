@@ -1,8 +1,9 @@
 # oh-my-claudecode
 .omc
 
-# inputs / outputs
-.audios
+# inputs / outputs (audios/ 폴더는 .gitkeep으로 추적하고, 음원 파일은 커밋하지 않는다)
+audios/*
+!audios/.gitkeep
 transcripts
 
 # python
